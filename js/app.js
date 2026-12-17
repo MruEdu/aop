@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20261217b";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217b";
+import { DOCS } from "./docs.js?v=20261217c";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217c";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20261217b";
-import { store, usingCloud } from "./storage.js?v=20261217b";
-import { scoreAnswers } from "./scoring.js?v=20261217b";
+} from "./items.js?v=20261217c";
+import { store, usingCloud } from "./storage.js?v=20261217c";
+import { scoreAnswers } from "./scoring.js?v=20261217c";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;
@@ -115,10 +115,10 @@ function expertGateView(mode) {
   `;
 
   const codeBox = `
-    <p class="lede">관리자에게 받은 EXP- 코드를 넣어 주세요.</p>
+    <p class="lede">관리자에게 받은 EXP- 코드를 소문자로 넣어 주세요. 대문자를 누르지 않아도 됩니다.</p>
     <div class="row">
       <label for="expcode">EXP- 코드</label>
-      <input id="expcode" value="${esc(expertGate.code)}" placeholder="EXP-XXXXXX" />
+      <input id="expcode" value="${esc(expertGate.code)}" placeholder="exp-xxxxxx" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
     </div>
     ${expertGate.err ? `<p class="err">${esc(expertGate.err)}</p>` : ""}
     <div class="actions">
@@ -491,7 +491,7 @@ function home() {
         지금은 누구나 바로 해 보실 수 있습니다. 이후 실시 방법이 바뀌면 다시 공지합니다.
         맞다·틀리다가 없습니다. 지금 시기에 가까운 쪽을 고르면 됩니다.
         결과는 즉흥 실행, 체계 분석, 위임·위축, 영향 지향 네 축으로 바로 보여 드립니다.
-        약간의 시간이 필요합니다. 공개 코드는 ${PUBLIC_CODE} 입니다. 문의할 때는 결과번호를 알려 주십시오.
+        약간의 시간이 필요합니다. 공개 코드는 ${PUBLIC_CODE.toLowerCase()} 입니다. 소문자로 입력하면 됩니다. 문의할 때는 결과번호를 알려 주십시오.
       </div>
       ${editionCards(true)}
       <div class="card">
@@ -567,10 +567,10 @@ function takeView() {
   }
   if (t.step === 1) {
     return `<main><h1>${who} 검사 시작</h1>${steps(1)}<div class="card">
-      <p class="lede" style="margin-bottom:12px">아래 칸은 비어 있습니다. <b>이 칸에 입장 코드를 직접 입력</b>한 다음 코드 확인을 눌러 주세요.</p>
+      <p class="lede" style="margin-bottom:12px">아래 칸은 비어 있습니다. <b>이 칸에 입장 코드를 소문자로 입력</b>한 다음 코드 확인을 눌러 주세요.</p>
       <div class="row"><label for="code">입장 코드 입력</label>
-      <input id="code" value="${esc(t.code)}" placeholder="여기에 코드를 입력" autocomplete="off" /></div>
-      <p class="progress">혼자 하실 때는 <b>${PUBLIC_CODE}</b> 을 이 칸에 입력하세요. 상담·수업에서는 받은 코드를 입력하세요.</p>
+      <input id="code" value="${esc(t.code)}" placeholder="aop-open" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" /></div>
+      <p class="progress">혼자 하실 때는 <b>${PUBLIC_CODE.toLowerCase()}</b> 을 소문자로 입력하세요. 대문자를 누르지 않아도 됩니다. 상담·수업에서는 받은 코드를 소문자로 입력하세요.</p>
       ${t.err ? `<p class="err">${esc(t.err)}</p>` : ""}
       <div class="actions"><button class="btn" data-act="check-code">코드 확인</button></div>
     </div></main>`;
