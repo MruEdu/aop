@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20260928a";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20260928a";
+import { DOCS } from "./docs.js?v=20261217a";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217a";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20260928a";
-import { store, usingCloud } from "./storage.js?v=20260928a";
-import { scoreAnswers } from "./scoring.js?v=20260928a";
+} from "./items.js?v=20261217a";
+import { store, usingCloud } from "./storage.js?v=20261217a";
+import { scoreAnswers } from "./scoring.js?v=20261217a";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;
@@ -472,7 +472,7 @@ function editionCards(longCopy) {
 }
 
 function home() {
-  const shareUrl = `${location.origin}/?v=v2`;
+  const shareUrl = "https://aop.vibestatics.com/start/";
   return `
     <main class="hero">
       <div class="credit">초등용 · 중고등용 · 대학생용 · 성인용 · 개발 현용찬</div>
@@ -481,12 +481,17 @@ function home() {
         배움과 탐구에서, 목표했던 것에 닿고(효과성), 힘과 시간을 아끼며(효율성), 다음에 또 몰입하고 싶어지는 것(매력성). 무엇을 할지 분명할 때 이 셋이 살아납니다.
         이 검사는 지금 나의 운영 방식을 확인하고, 단단한 성장을 돕습니다.
       </p>
+      <div class="card share-card">
+        <h2 style="margin-top:0">다른 분께 보낼 검사 주소</h2>
+        <p>문자·카톡으로 보내실 때는 아래 주소를 사용해 주세요. 열면 최신 검사 화면으로 들어갑니다.</p>
+        <p class="share-url"><a href="${esc(shareUrl)}">${esc(shareUrl)}</a></p>
+        <button class="btn" type="button" data-act="copy-share" data-url="${esc(shareUrl)}">주소 복사</button>
+      </div>
       <div class="banner note">
         지금은 누구나 바로 해 보실 수 있습니다. 이후 실시 방법이 바뀌면 다시 공지합니다.
         맞다·틀리다가 없습니다. 지금 시기에 가까운 쪽을 고르면 됩니다.
         결과는 즉흥 실행, 체계 분석, 위임·위축, 영향 지향 네 축으로 바로 보여 드립니다.
         약간의 시간이 필요합니다. 공개 코드는 ${PUBLIC_CODE} 입니다. 문의할 때는 결과번호를 알려 주십시오.
-        <div class="version-line">업데이트가 안 보이면 <b>V2 링크</b>로 다시 열어 보세요: <span class="mono">${esc(shareUrl)}</span></div>
       </div>
       ${editionCards(true)}
       <div class="card">
@@ -1215,6 +1220,19 @@ async function onClick(e) {
   }
   if (act === "copy-no") {
     void navigator.clipboard.writeText(btn.dataset.no);
+  }
+  if (act === "copy-share") {
+    const url = btn.dataset.url || "";
+    try {
+      await navigator.clipboard.writeText(url);
+      const prev = btn.textContent;
+      btn.textContent = "복사했습니다";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
+    } catch {
+      window.prompt("이 주소를 복사해 보내 주세요.", url);
+    }
   }
   if (act === "print") {
     if (isIOS()) {

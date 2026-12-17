@@ -257,6 +257,9 @@ a.btn { text-decoration: none; }
   border-top: 1px solid rgba(221, 212, 198, 0.8);
   color: var(--muted);
 }
+.share-card { border-color: #b7d4c6; background: #f4faf7; }
+.share-url { margin: 8px 0 14px; word-break: break-all; }
+.share-url a { font-weight: 700; font-size: 16px; }
 .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 
 .steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; font-size: 12px; color: var(--muted); }
