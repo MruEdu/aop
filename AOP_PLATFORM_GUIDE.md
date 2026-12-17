@@ -119,7 +119,7 @@
 
 #### `access_codes`
 - `id` (uuid, PK)
-- `code` (text, unique) — 예: `AOP-OPEN`, `EXP-XXXXXX`
+- `code` (text, unique) — 예: `AOP2027`, `EXP-XXXXXX`
 - `kind` (text) — `public` / `expert`
 - `label` (text) — 기관/전문가 메모
 - `active` (boolean)
@@ -160,7 +160,7 @@
 
 플랫폼은 “전문가/기관 그룹”을 **코드 기반(access_codes)**으로 분리합니다.
 
-- **공개 응시**: `AOP-OPEN` (kind=`public`)
+- **공개 응시**: `AOP2027` (kind=`public`)
 - **전문가/기관**: `EXP-XXXXXX` (kind=`expert`)
 
 ### 운영 방식

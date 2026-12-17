@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20261217d";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217d";
+import { DOCS } from "./docs.js?v=20261217e";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217e";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20261217d";
-import { store, usingCloud } from "./storage.js?v=20261217d";
-import { scoreAnswers } from "./scoring.js?v=20261217d";
+} from "./items.js?v=20261217e";
+import { store, usingCloud } from "./storage.js?v=20261217e";
+import { scoreAnswers } from "./scoring.js?v=20261217e";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;

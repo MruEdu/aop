@@ -1,5 +1,5 @@
 export const CONSENT_VERSION = "2026-09-15-v2.0";
-export const PUBLIC_CODE = "AOP-OPEN";
+export const PUBLIC_CODE = "AOP2027";
 export const TEST_NAME = "학업 방식 검사 v2.0";
 
 const LIKERT_DEFAULT = [

@@ -199,3 +199,13 @@ values (
   true
 )
 on conflict (code) do nothing;
+
+insert into public.access_codes (id, code, kind, label, active)
+values (
+  '00000000-0000-0000-0000-000000000027',
+  'AOP2027',
+  'public',
+  '공개 응시 2027',
+  true
+)
+on conflict (code) do nothing;

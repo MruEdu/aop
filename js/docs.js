@@ -1,4 +1,4 @@
-import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261217d";
+import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261217e";
 
 const SCORE = scoringManualLines();
 const TOTAL_ITEMS = itemsFor("univ").length;
@@ -29,7 +29,7 @@ export const DOCS = [
         heading: "진행 방법(간단히)",
         body: [
           "1) 안내를 읽고 동의합니다.",
-          "2) 입장 코드를 입력합니다. (공개 검사는 AOP-OPEN)",
+          "2) 입장 코드를 입력합니다. (공개 검사는 aop2027)",
           "3) 표시 이름(또는 닉네임)과 기본 정보를 선택합니다.",
           `4) 총 ${TOTAL_ITEMS}문항을 6점 척도로 답하고 제출합니다.`,
           "5) 바로 결과를 확인합니다. (결과번호는 보관해 주세요)",
@@ -196,7 +196,7 @@ export const DOCS = [
         body: [
           "공동 연구자/전문가 자료는 계정 로그인을 통해 공유합니다(수검자는 접근 불가).",
           "계정이 필요하면 관리자에게 기관·성명·용도를 알려 계정을 발급받으십시오.",
-          "상담·수업용 EXP- 코드는 수검자 데이터를 묶는 ‘입장 코드’입니다. 공개 코드 AOP-OPEN과 섞이지 않습니다.",
+          "상담·수업용 EXP- 코드는 수검자 데이터를 묶는 ‘입장 코드’입니다. 공개 코드 AOP2027과 섞이지 않습니다.",
         ],
       },
       {
