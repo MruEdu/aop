@@ -219,6 +219,7 @@ input, select {
   padding: 11px 12px;
 }
 input:focus, select:focus { outline: 2px solid #c5d8cc; border-color: var(--accent); }
+input::placeholder { color: #9aa398; font-weight: 400; }
 .row { margin-bottom: 14px; }
 
 .btn {

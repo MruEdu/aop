@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20261217a";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217a";
+import { DOCS } from "./docs.js?v=20261217b";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217b";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20261217a";
-import { store, usingCloud } from "./storage.js?v=20261217a";
-import { scoreAnswers } from "./scoring.js?v=20261217a";
+} from "./items.js?v=20261217b";
+import { store, usingCloud } from "./storage.js?v=20261217b";
+import { scoreAnswers } from "./scoring.js?v=20261217b";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;
@@ -567,9 +567,10 @@ function takeView() {
   }
   if (t.step === 1) {
     return `<main><h1>${who} 검사 시작</h1>${steps(1)}<div class="card">
-      <div class="row"><label for="code">입장 코드</label>
-      <input id="code" value="${esc(t.code)}" placeholder="AOP-OPEN 또는 EXP-…" /></div>
-      <p class="progress">혼자 하실 때는 ${PUBLIC_CODE} 를 넣으면 됩니다. 상담·수업에서는 전문가가 준 코드를 넣습니다.</p>
+      <p class="lede" style="margin-bottom:12px">아래 칸은 비어 있습니다. <b>이 칸에 입장 코드를 직접 입력</b>한 다음 코드 확인을 눌러 주세요.</p>
+      <div class="row"><label for="code">입장 코드 입력</label>
+      <input id="code" value="${esc(t.code)}" placeholder="여기에 코드를 입력" autocomplete="off" /></div>
+      <p class="progress">혼자 하실 때는 <b>${PUBLIC_CODE}</b> 을 이 칸에 입력하세요. 상담·수업에서는 받은 코드를 입력하세요.</p>
       ${t.err ? `<p class="err">${esc(t.err)}</p>` : ""}
       <div class="actions"><button class="btn" data-act="check-code">코드 확인</button></div>
     </div></main>`;
