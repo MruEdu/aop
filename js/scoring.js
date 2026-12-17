@@ -6,7 +6,7 @@ import {
   SCALE_ORDER,
   SCORING_EXCLUDED_IDS,
   SCALES,
-} from "./items.js?v=20261217c";
+} from "./items.js?v=20261217d";
 
 function mean(xs) {
   return xs.reduce((a, b) => a + b, 0) / xs.length;

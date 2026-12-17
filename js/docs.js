@@ -1,4 +1,4 @@
-import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261217c";
+import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261217d";
 
 const SCORE = scoringManualLines();
 const TOTAL_ITEMS = itemsFor("univ").length;
