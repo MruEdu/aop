@@ -20,6 +20,12 @@ create table if not exists public.sessions (
   gender text not null,
   grade text not null,
   school_performance text,
+  fav_subject_1 text,
+  fav_subject_2 text,
+  fav_subject_3 text,
+  score_subject_1 text,
+  score_subject_2 text,
+  score_subject_3 text,
   major text not null,
   region text not null,
   -- v2.0 파일럿/규준 대비: 세분화 인구통계(분석용 전용 컬럼)

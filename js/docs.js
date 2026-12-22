@@ -1,4 +1,4 @@
-import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261217e";
+import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261222a";
 
 const SCORE = scoringManualLines();
 const TOTAL_ITEMS = itemsFor("univ").length;
@@ -30,7 +30,7 @@ export const DOCS = [
         body: [
           "1) 안내를 읽고 동의합니다.",
           "2) 입장 코드를 입력합니다. (공개 검사는 aop2027)",
-          "3) 표시 이름(또는 닉네임)과 기본 정보를 선택합니다.",
+          "3) 표시 이름(또는 닉네임)과 기본 정보를 선택합니다. 초등·중고등·대학은 좋아하는 과목과 점수가 잘 나오는 과목을 1순위부터 적습니다. 이 내용은 점수에 넣지 않습니다.",
           `4) 총 ${TOTAL_ITEMS}문항을 6점 척도로 답하고 제출합니다.`,
           "5) 바로 결과를 확인합니다. (결과번호는 보관해 주세요)",
         ],

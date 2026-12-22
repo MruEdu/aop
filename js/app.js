@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20261217e";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261217e";
+import { DOCS } from "./docs.js?v=20261222a";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261222a";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20261217e";
-import { store, usingCloud } from "./storage.js?v=20261217e";
-import { scoreAnswers } from "./scoring.js?v=20261217e";
+} from "./items.js?v=20261222a";
+import { store, usingCloud } from "./storage.js?v=20261222a";
+import { scoreAnswers } from "./scoring.js?v=20261222a";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;
@@ -255,6 +255,31 @@ function layout(inner, opts = {}) {
     </div>`;
 }
 
+function subjectRankFields(t) {
+  const field = (id, label, value, required) => `
+    <div class="row"><label for="${id}">${label}${required ? "" : " (선택)"}</label>
+    <input id="${id}" value="${esc(value)}" maxlength="40" autocomplete="off" placeholder="과목 이름" /></div>`;
+  return `
+    <p class="progress">좋아하는 과목과 점수가 잘 나오는 과목은 검사 점수에 넣지 않고, 나중에 분석할 때만 씁니다. 1순위는 필수이고, 2·3순위는 비워 두어도 됩니다.</p>
+    <div class="grid two">
+      ${field("favSubject1", "좋아하는 과목 1순위", t.favSubject1, true)}
+      ${field("scoreSubject1", "점수가 잘 나오는 과목 1순위", t.scoreSubject1, true)}
+      ${field("favSubject2", "좋아하는 과목 2순위", t.favSubject2, false)}
+      ${field("scoreSubject2", "점수가 잘 나오는 과목 2순위", t.scoreSubject2, false)}
+      ${field("favSubject3", "좋아하는 과목 3순위", t.favSubject3, false)}
+      ${field("scoreSubject3", "점수가 잘 나오는 과목 3순위", t.scoreSubject3, false)}
+    </div>`;
+}
+
+function subjectRankError(values, label) {
+  const vals = values.map((v) => String(v || "").trim());
+  if (!vals[0]) return `${label} 1순위를 적어 주세요.`;
+  if (vals[2] && !vals[1]) return `${label}은 1순위부터 순서대로 적어 주세요.`;
+  const filled = vals.filter(Boolean).map((v) => v.toLowerCase());
+  if (new Set(filled).size !== filled.length) return `${label}에 같은 과목을 두 번 적지 말아 주세요.`;
+  return "";
+}
+
 function options(list, selected) {
   return `<option value="">선택</option>` + list.map((o) =>
     `<option value="${esc(o)}" ${o === selected ? "selected" : ""}>${esc(o)}</option>`,
@@ -314,6 +339,12 @@ const take = {
   gender: "",
   grade: "",
   schoolPerformance: "",
+  favSubject1: "",
+  favSubject2: "",
+  favSubject3: "",
+  scoreSubject1: "",
+  scoreSubject2: "",
+  scoreSubject3: "",
   // v2.0 파일럿용 세분화 인구통계(분석용 전용 컬럼으로 저장)
   regionProvince: "",
   schoolLevel: "",
@@ -523,6 +554,12 @@ function syncTakeEdition(ed) {
   take.gender = "";
   take.grade = "";
   take.schoolPerformance = "응답하지 않음";
+  take.favSubject1 = "";
+  take.favSubject2 = "";
+  take.favSubject3 = "";
+  take.scoreSubject1 = "";
+  take.scoreSubject2 = "";
+  take.scoreSubject3 = "";
   take.regionProvince = "";
   take.schoolLevel = "";
   take.schoolYear = "";
@@ -622,6 +659,7 @@ function takeView() {
         <div class="row"><label for="major">${esc(majorName)}</label><select id="major">${options(tracks, t.major)}</select></div>
         <div class="row"><label for="region">주 생활 지역(시·도)</label><select id="region">${options(REGIONS, t.regionProvince)}</select></div>
       </div>
+      ${ed === "adult" ? "" : subjectRankFields(t)}
       <div class="actions"><button class="btn" data-act="to-items">문항으로</button></div>
     </div></main>`;
   }
@@ -954,6 +992,12 @@ function onInput(e) {
   const el = e.target;
   if (el.id === "code") take.code = el.value;
   if (el.id === "name") take.displayName = el.value;
+  if (el.id === "favSubject1") take.favSubject1 = el.value;
+  if (el.id === "favSubject2") take.favSubject2 = el.value;
+  if (el.id === "favSubject3") take.favSubject3 = el.value;
+  if (el.id === "scoreSubject1") take.scoreSubject1 = el.value;
+  if (el.id === "scoreSubject2") take.scoreSubject2 = el.value;
+  if (el.id === "scoreSubject3") take.scoreSubject3 = el.value;
   if (el.id === "expcode") expertGate.code = el.value;
   if (el.id === "expem") expertGate.email = el.value;
   if (el.id === "exppw") expertGate.password = el.value;
@@ -1158,6 +1202,10 @@ async function onClick(e) {
     if (perf) take.schoolPerformance = perf.value;
     if (m) take.major = m.value;
     if (rg) take.regionProvince = rg.value;
+    for (const id of ["favSubject1", "favSubject2", "favSubject3", "scoreSubject1", "scoreSubject2", "scoreSubject3"]) {
+      const el = document.getElementById(id);
+      if (el) take[id] = el.value;
+    }
     take.region = bucketRegion(take.regionProvince);
 
     const ed = take.edition || takeEdition() || "univ";
@@ -1165,8 +1213,14 @@ async function onClick(e) {
     if (displayGrade) take.grade = displayGrade;
 
     const missing = !take.displayName.trim() || !take.gender || !take.grade || !take.major || !take.region;
+    const rankErr = ed === "adult"
+      ? ""
+      : subjectRankError([take.favSubject1, take.favSubject2, take.favSubject3], "좋아하는 과목")
+        || subjectRankError([take.scoreSubject1, take.scoreSubject2, take.scoreSubject3], "점수가 잘 나오는 과목");
     if (missing) {
       take.err = "표시 이름과 인구통계를 모두 입력해 주십시오.";
+    } else if (rankErr) {
+      take.err = rankErr;
     } else {
       take.err = "";
       take.step = 3;
@@ -1197,6 +1251,12 @@ async function onClick(e) {
         major: take.major,
         region: take.region,
         schoolPerformance: take.schoolPerformance,
+        favSubject1: take.favSubject1,
+        favSubject2: take.favSubject2,
+        favSubject3: take.favSubject3,
+        scoreSubject1: take.scoreSubject1,
+        scoreSubject2: take.scoreSubject2,
+        scoreSubject3: take.scoreSubject3,
         regionProvince: take.regionProvince,
         schoolLevel: take.schoolLevel,
         schoolYear: take.schoolYear,
