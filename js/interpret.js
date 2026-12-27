@@ -1,5 +1,5 @@
-import { itemsFor, SCALE_ORDER, SCALES } from "./items.js?v=20261222a";
-import { band, bandLabel } from "./scoring.js?v=20261222a";
+import { itemsFor, SCALE_ORDER, SCALES } from "./items.js?v=20261227b";
+import { band, bandLabel } from "./scoring.js?v=20261227b";
 
 function scene(edition) {
   if (edition === "adult") {

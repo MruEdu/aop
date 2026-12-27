@@ -1,5 +1,5 @@
-import { DOCS } from "./docs.js?v=20261222a";
-import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261222a";
+import { DOCS } from "./docs.js?v=20261227b";
+import { deepReport, profileLines, resultPreface, summaryInterpret } from "./interpret.js?v=20261227b";
 import {
   GENDERS,
   PUBLIC_CODE,
@@ -15,9 +15,9 @@ import {
   nowHint,
   trackLabel,
   tracksFor,
-} from "./items.js?v=20261222a";
-import { store, usingCloud } from "./storage.js?v=20261222a";
-import { scoreAnswers } from "./scoring.js?v=20261222a";
+} from "./items.js?v=20261227b";
+import { store, usingCloud } from "./storage.js?v=20261227b";
+import { scoreAnswers } from "./scoring.js?v=20261227b";
 
 const TOTAL_ITEMS = itemsFor("univ").length;
 const MAINTENANCE_MODE = false;
@@ -92,7 +92,7 @@ function expertApplyFormHtml() {
 
 function expertGateView(mode) {
   const contact = `
-    <p class="progress">신청 후 승인 방식으로 운영합니다. 필요하시면 바이브스타틱스로 연락해 주십시오.</p>
+    <p class="progress">신청 후 승인 방식으로 운영합니다. 필요하시면 바이브스타틱스 학습멘탈연구소로 연락해 주십시오.</p>
     <p style="margin:0 0 8px"><b>현용찬</b> 010-3105-6999</p>
     <p class="progress">신청 메일을 <b>전송</b>하신 뒤, 전화로 한 번 더 연락해 주세요.</p>
   `;
@@ -173,7 +173,7 @@ function maintenanceView() {
     <h1>학업 방식 검사 v2.0 (AOP) 시스템 고도화 작업 안내</h1>
     <div class="card">
       <p class="lede">현재 스키마·문항 인덱스 튜닝 중입니다. 잠시 후 다시 시도해 주세요.</p>
-      <p class="progress" style="margin-top:12px">개발: 바이브스타틱스 현용찬(교육학박사)</p>
+      <p class="progress" style="margin-top:12px">개발: 바이브스타틱스 학습멘탈연구소 현용찬(교육학박사)</p>
     </div>
   </main>`;
 }
@@ -237,6 +237,7 @@ function layout(inner, opts = {}) {
           <small>${subtitle}</small>
         </a>
         <nav class="nav">
+          <a class="home-main" href="https://vibestatics.com/">홈으로 가기</a>
           ${navLink("#/take", "검사 하기", r)}
           ${navLink("#/lookup", "결과조회", r)}
           ${navLink("#/manual", "사용설명서", r)}
@@ -247,9 +248,10 @@ function layout(inner, opts = {}) {
       </header>
       ${inner}
       <footer class="footer">
-        <p>© 2026 바이브스타틱스(VibeStatics) · 개발 현용찬(교육학 박사). All rights reserved.</p>
-        <p>개발: 바이브스타틱스 현용찬(교육학박사)</p>
+        <p>© 2026 바이브스타틱스 학습멘탈연구소 (VibeStatics) · 개발 현용찬(교육학 박사). All rights reserved.</p>
+        <p>개발: 바이브스타틱스 학습멘탈연구소 현용찬(교육학박사)</p>
         <p>문의: <a href="mailto:hyc6999@gmail.com">hyc6999@gmail.com</a> · <a href="tel:+821031056999">010-3105-6999</a></p>
+        <p><a href="https://vibestatics.com/">홈으로 가기</a></p>
         <p>초등용·중고등용·대학생용·성인용 ${TEST_NAME}. 문항·채점·해석의 무단 복제·배포를 금합니다.${cloudNote}</p>
       </footer>
     </div>`;
@@ -382,7 +384,7 @@ function developerNote() {
       <p class="dev-src">교육공학에서는 타일러의 목표 명확성, 가네의 학습 조건, 라이겔루스의 효과성·효율성·매력성을 이렇게 읽어 왔습니다. 네 축은 그 가치를 지금 학업·업무 운영으로 옮긴 프로파일입니다.</p>
       <div class="dev-who">
         <strong>현용찬</strong>
-        <span>교육학 박사 · 제주대·남서울대 출강 · 바이브스타틱스 대표</span>
+        <span>교육학 박사 · 남서울대학교 출강 · 바이브스타틱스 학습멘탈연구소 대표</span>
         <span>저서: 기적의학습멘탈수업(2025), AI주니어 길들이기</span>
         <span>논문: 텍스트마이닝을 이용한 청소년의 학습상담 호소문제 분석(2022), 텍스트 마이닝 방법을 활용한 국내 학습 상담 연구 동향 분석(2022), U&I 학습성격 진단 도구의 통계적 타당성 검증 및 심리측정학적 적절성 검토(2026) 등 10여편</span>
       </div>
@@ -825,7 +827,7 @@ function resultHtml(session, opts = {}) {
       </div>
       ${isIOS() ? `<p class="progress" style="margin-top:10px">iPhone/iPad(특히 앱 내 브라우저)에서는 PDF 저장이 동작하지 않을 수 있습니다. PC에서 이용해 주세요.</p>` : ""}
       ${!isIOS() ? `<p class="progress" style="margin-top:10px">PC에서 PDF 저장 시, 인쇄 옵션의 “배경 그래픽”을 켜면 막대(그래프)가 더 잘 보입니다.</p>` : ""}
-      <p class="progress" style="margin-top:12px">개발: 바이브스타틱스 현용찬(교육학박사)</p>
+      <p class="progress" style="margin-top:12px">개발: 바이브스타틱스 학습멘탈연구소 현용찬(교육학박사)</p>
     </div>`;
 }
 
