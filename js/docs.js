@@ -1,4 +1,4 @@
-import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20260915v";
+import { itemsFor, scoringManualLines, TEST_NAME } from "./items.js?v=20261227a";
 
 const SCORE = scoringManualLines();
 const TOTAL_ITEMS = itemsFor("univ").length;
@@ -54,7 +54,7 @@ export const DOCS = [
       {
         heading: "문의",
         body: [
-          "공개 검사 후 질문이 있으면 결과번호를 적어 바이브스타틱스로 연락하면 됩니다. 닉네임만으로는 기록을 찾기 어렵습니다.",
+          "공개 검사 후 질문이 있으면 결과번호를 적어 바이브스타틱스 학습멘탈연구소로 연락하면 됩니다. 닉네임만으로는 기록을 찾기 어렵습니다.",
         ],
       },
     ],
@@ -194,7 +194,7 @@ export const DOCS = [
       {
         heading: "논문·후속 연구",
         body: [
-          "검사지·채점·해석요강은 바이브스타틱스에 판권이 있습니다. 요인구조는 대학 표본으로 잠근 1판입니다. 중고등용·성인용은 동일 구조에 표현만 바꾼 판이며, 해당 규준·CFA는 후속입니다. 연구 파일은 edition(univ/school/adult)으로 나누십시오.",
+          "검사지·채점·해석요강은 바이브스타틱스 학습멘탈연구소에 판권이 있습니다. 요인구조는 대학 표본으로 잠근 1판입니다. 중고등용·성인용은 동일 구조에 표현만 바꾼 판이며, 해당 규준·CFA는 후속입니다. 연구 파일은 edition(univ/school/adult)으로 나누십시오.",
           "클라우드에 쌓인 응답은 후속 표본(CFA) 후보입니다. 주의 실패는 제외 규칙을 논문과 같게 적용하십시오.",
         ],
       },

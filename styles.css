@@ -71,6 +71,12 @@ button, input, select { font: inherit; }
   border-radius: 999px;
 }
 .nav a.active { color: #fff; background: var(--accent); font-weight: 600; }
+.nav a.home-main {
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+}
+.footer a { color: inherit; }
 
 h1 {
   font-family: "Noto Serif KR", serif;
